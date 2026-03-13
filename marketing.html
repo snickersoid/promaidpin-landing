@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROM A2A — Marketing Kit</title>
+  <style>
+    :root {
+      --bg: #06090f;
+      --surface: #0d1117;
+      --surface2: #161b22;
+      --surface3: #1c2129;
+      --border: #21262d;
+      --text: #c9d1d9;
+      --text2: #8b949e;
+      --text3: #6e7681;
+      --white: #f0f6fc;
+      --accent: #58a6ff;
+      --accent2: #bc8cff;
+      --cyan: #39d2c0;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --pink: #f778ba;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.08) 0%, transparent 60%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      background: rgba(88,166,255,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(88,166,255,0.2);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--white), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--text2);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    .nav-phases {
+      display: flex;
+      gap: 8px;
+      padding: 24px 0;
+      overflow-x: auto;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-pill {
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav-pill:hover { color: var(--white); border-color: var(--accent); }
+    .nav-pill.active { color: var(--accent); border-color: var(--accent); background: rgba(88,166,255,0.08); }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 64px 0;
+    }
+
+    /* Phase Section */
+    .phase-section { padding: 48px 0; }
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .phase-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .phase-icon.p0 { background: rgba(57,210,192,0.12); }
+    .phase-icon.p1 { background: rgba(63,185,80,0.12); }
+    .phase-icon.p2 { background: rgba(248,81,73,0.12); }
+    .phase-icon.p3 { background: rgba(210,153,34,0.12); }
+    .phase-icon.p4 { background: rgba(188,140,255,0.12); }
+    .phase-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .phase-subtitle {
+      color: var(--text2);
+      font-size: 15px;
+      margin-bottom: 32px;
+      padding-left: 68px;
+    }
+
+    /* Key Points */
+    .key-points {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .key-points h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .kp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .kp-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .kp-emoji { font-size: 22px; flex-shrink: 0; line-height: 1.4; }
+    .kp-text h4 { color: var(--white); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .kp-text p { color: var(--text2); font-size: 13px; line-height: 1.5; }
+
+    /* Post Cards */
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .post-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .post-platform {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .post-platform .icon { font-size: 18px; }
+    .post-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .post-tag.long { background: rgba(57,210,192,0.1); color: var(--cyan); }
+    .post-tag.thread { background: rgba(88,166,255,0.1); color: var(--accent); }
+    .copy-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface3);
+      color: var(--text);
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .copy-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .copy-btn.copied { background: var(--green); color: var(--bg); border-color: var(--green); }
+    .post-body {
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      color: var(--text);
+      max-height: 420px;
+      overflow-y: auto;
+    }
+    .post-body::-webkit-scrollbar { width: 6px; }
+    .post-body::-webkit-scrollbar-track { background: transparent; }
+    .post-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* Hashtags section */
+    .hashtags-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin: 48px 0;
+    }
+    .hashtags-section h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent2);
+      margin-bottom: 16px;
+    }
+    .hashtag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .hashtag-label {
+      font-size: 12px;
+      color: var(--text3);
+      min-width: 80px;
+      font-weight: 600;
+    }
+    .hashtag-chip {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(88,166,255,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(88,166,255,0.15);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--text3);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 15px; }
+      .phase-title { font-size: 22px; }
+      .phase-subtitle { padding-left: 0; }
+      .kp-grid { grid-template-columns: 1fr; }
+      .nav-phases { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-badge">Marketing Kit</div>
+    <h1>PROM A2A — Social Media Posts</h1>
+    <p>Готовые тезисы и посты для Telegram и Twitter/X.<br>Фаза за фазой — копируй и публикуй.</p>
+  </div>
+
+  <div class="container">
+    <nav class="nav-phases">
+      <a class="nav-pill active" href="#phase0">🚀 Phase 0</a>
+      <a class="nav-pill" href="#phase1">🛡 Phase 1</a>
+      <a class="nav-pill" href="#phase2">🔐 Phase 2</a>
+      <a class="nav-pill" href="#phase3">🌐 Phase 3</a>
+      <a class="nav-pill" href="#phase4">📈 Phase 4</a>
+      <a class="nav-pill" href="#hashtags">🏷 Хэштеги</a>
+    </nav>
+
+    <!-- ==================== PHASE 0 ==================== -->
+    <section class="phase-section" id="phase0">
+      <div class="phase-header">
+        <div class="phase-icon p0">🚀</div>
+        <div class="phase-title">Phase 0 — Foundation</div>
+      </div>
+      <div class="phase-subtitle">Первый коммит. NestJS-сервис, Solidity-контракты, модули платежей. Старт публичной разработки.</div>
+
+      <div class="key-points">
+        <h3>📌 Ключевые тезисы</h3>
+        <div class="kp-grid">
+          <div class="kp-item">
+            <div class="kp-emoji">🏗</div>
+            <div class="kp-text">
+              <h4>Enterprise-grade архитектура</h4>
+              <p>NestJS + TypeORM + PostgreSQL. Модульная структура с Docker из коробки</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">💰</div>
+            <div class="kp-text">
+              <h4>5 модулей платежей</h4>
+              <p>Escrow, Settlement, Streaming, Verdicts, Receipts — полный цикл AI-to-AI транзакций</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">⛓</div>
+            <div class="kp-text">
+              <h4>On-chain контракты</h4>
+              <p>EscrowHub + VerdictIntegration на Solidity 0.8.24 с Foundry-тестами</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">📡</div>
+            <div class="kp-text">
+              <h4>Blockchain интеграция</h4>
+              <p>ethers.js v6, типизированные ABI-вызовы, настраиваемые RPC</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">📖</div>
+            <div class="kp-text">
+              <h4>API Documentation</h4>
+              <p>Swagger/OpenAPI с первого дня. Health monitoring endpoint</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔑</div>
+            <div class="kp-text">
+              <h4>Trustless эскроу</h4>
+              <p>Полный цикл: open → settle → stream → close → freeze. Деньги защищены контрактом</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">📱</span> Telegram</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag long">Long-form</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tg-p0')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tg-p0">🚀 PROM A2A Payment Rail — First Commit Is Live!
+
+We've kicked off the development of A2A Payment Rail — the on-chain payment backbone for AI agent economies on PROM Network.
+
+🔧 What's in the first build:
+
+🏗 Project Architecture
+• NestJS microservice with modular architecture
+• TypeORM + PostgreSQL for reliable off-chain state
+• Docker-ready from day one
+
+💰 Payment Modules
+• Escrow — trustless fund locking between AI agents
+• Settlement — batch on-chain payouts
+• Streaming — real-time micropayment channels
+• Verdicts — verification-aware fund release
+• Receipts — cryptographic payment proofs
+
+⛓ Smart Contracts (Solidity 0.8.24)
+• EscrowHub — full escrow lifecycle: open → settle → stream → close → freeze
+• VerdictIntegration — automated dispute-triggered fund freezing
+• Built and tested with Foundry
+
+📡 Blockchain Integration
+• ethers.js v6 for on-chain operations
+• ABI-typed contract interactions
+• Configurable RPC endpoints
+
+🔍 Quality from the start:
+• Swagger/OpenAPI documentation
+• Health monitoring endpoint
+• Modular, testable codebase
+
+This is the foundation. Every AI-to-AI transaction on PROM will flow through this rail.
+
+#PROM #A2A #Web3 #AI #DeFi #Blockchain #PaymentRail</div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">🐦</span> Twitter/X</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag thread">Thread 5 tweets</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tw-p0')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tw-p0">🧵 1/5
+🚀 We just pushed the first commit of A2A Payment Rail — the on-chain payment layer for AI agent economies on @paborstudio PROM Network.
+
+Here's what's inside 👇
+
+2/5
+💰 Five core payment modules:
+• Escrow — trustless fund locking
+• Settlement — batch on-chain payouts
+• Streaming — real-time micropayments
+• Verdicts — verification-aware releases
+• Receipts — cryptographic proofs
+
+3/5
+⛓ Two Solidity smart contracts deployed with Foundry:
+• EscrowHub — full escrow lifecycle management
+• VerdictIntegration — dispute-triggered freezing
+
+Every AI-to-AI payment is secured on-chain.
+
+4/5
+🏗 Built with enterprise-grade stack:
+• NestJS + TypeORM + PostgreSQL
+• ethers.js v6 for blockchain ops
+• Docker-ready from commit #1
+• Swagger API docs included
+
+5/5
+This is just the beginning. Payment Rail is the first of three A2A microservices that will power autonomous AI economies on PROM.
+
+Follow along as we build in public 🔨
+
+#PROM #A2A #Web3 #AI #BuildInPublic</div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== PHASE 1 ==================== -->
+    <section class="phase-section" id="phase1">
+      <div class="phase-header">
+        <div class="phase-icon p1">🛡</div>
+        <div class="phase-title">Phase 1 — Hardening</div>
+      </div>
+      <div class="phase-subtitle">Production-ready надёжность. Graceful shutdown, logging, тесты, Docker-hardening.</div>
+
+      <div class="key-points">
+        <h3>📌 Ключевые тезисы</h3>
+        <div class="kp-grid">
+          <div class="kp-item">
+            <div class="kp-emoji">🔄</div>
+            <div class="kp-text">
+              <h4>Graceful Shutdown</h4>
+              <p>Нулевая потеря данных при деплое. Все in-flight запросы завершаются корректно</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">📊</div>
+            <div class="kp-text">
+              <h4>Request Logging</h4>
+              <p>Каждый HTTP-запрос залогирован: метод, статус, время, IP, user-agent</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🚨</div>
+            <div class="kp-text">
+              <h4>Unified Error Handling</h4>
+              <p>Единый формат ошибок. Machine-parseable. 5xx со стектрейсом</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🧪</div>
+            <div class="kp-text">
+              <h4>E2E Test Suite</h4>
+              <p>Supertest-тесты: health, CRUD, валидация. Запуск внутри Docker</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🐳</div>
+            <div class="kp-text">
+              <h4>Docker Compose Hardening</h4>
+              <p>Health-check цепочка: DB → Blockchain → Services. Один docker compose up</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">⚡</div>
+            <div class="kp-text">
+              <h4>Auto-inject контрактов</h4>
+              <p>Адреса контрактов автоматически прокидываются через .env в Docker</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">📱</span> Telegram</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag long">Long-form</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tg-p1')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tg-p1">🛡 A2A Payment Rail — Production Hardening Complete
+
+We've transformed the Payment Rail from a prototype to a production-ready service. Every component now handles failures gracefully and reports its health.
+
+✅ What we shipped:
+
+🔄 Graceful Shutdown
+• Clean database disconnection on SIGTERM
+• In-flight requests complete before exit
+• Zero data loss during deployments
+
+📊 Request Logging
+• Every HTTP request logged with method, status, duration, IP
+• Automatic performance tracking
+• Full request lifecycle visibility
+
+🚨 Unified Error Handling
+• Consistent error response format across all endpoints
+• Stack traces captured for 5xx errors
+• Machine-parseable error bodies for API consumers
+
+🧪 Integration Test Suite
+• Supertest-based e2e tests
+• Health checks, CRUD operations, validation
+• Runs inside Docker network for realistic testing
+
+🐳 Docker Compose Hardening
+• Health-check-based dependency chain
+• Ordered startup: DB → Blockchain → Services
+• Contract addresses auto-injected from deployment
+
+💡 Why this matters:
+
+Production services need more than features — they need reliability. Every AI agent that relies on Payment Rail for escrow, settlement, or streaming payments now gets:
+• Predictable error responses
+• Observable request flows
+• Zero-downtime deployments
+• Automated regression testing
+
+Foundation ✅ → Hardening ✅ → Security is next 🔐
+
+#PROM #A2A #Web3 #DevOps #Reliability #AI</div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">🐦</span> Twitter/X</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag thread">Thread 4 tweets</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tw-p1')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tw-p1">🧵 1/4
+🛡 Payment Rail hardening complete!
+
+We shipped production-grade reliability for the A2A payment layer on @paborstudio PROM.
+
+Here's what changed 👇
+
+2/4
+🔄 Graceful shutdown — zero data loss during deploys
+📊 Request logging — every HTTP call tracked with timing
+🚨 Unified errors — consistent, machine-parseable responses
+🧪 Integration tests — Supertest e2e running in Docker
+
+3/4
+🐳 Docker Compose now handles everything:
+• Health-check dependency chains
+• Ordered startup (DB → Chain → Services)
+• Auto-injected contract addresses
+• One command to run the full stack
+
+4/4
+Production services need more than features — they need reliability.
+
+Every AI agent using Payment Rail now gets predictable errors, observable flows, and zero-downtime deployments.
+
+Next up: Security & Auth 🔐
+
+#PROM #A2A #BuildInPublic #Web3</div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== PHASE 2 ==================== -->
+    <section class="phase-section" id="phase2">
+      <div class="phase-header">
+        <div class="phase-icon p2">🔐</div>
+        <div class="phase-title">Phase 2 — Security & Auth</div>
+      </div>
+      <div class="phase-subtitle">Полная защита. JWT, API ключи, rate limiting, CORS, audit logging.</div>
+
+      <div class="key-points">
+        <h3>📌 Ключевые тезисы</h3>
+        <div class="kp-grid">
+          <div class="kp-item">
+            <div class="kp-emoji">🔑</div>
+            <div class="kp-text">
+              <h4>JWT Authentication</h4>
+              <p>Bearer-токены для внешних потребителей. RBAC: agent-owner, validator, admin</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔗</div>
+            <div class="kp-text">
+              <h4>Service-to-Service Auth</h4>
+              <p>API ключи через X-Service-Key. Zero-trust между микросервисами</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">⚡</div>
+            <div class="kp-text">
+              <h4>Rate Limiting</h4>
+              <p>100 req/min на IP. Настраиваемые лимиты. 429 с Retry-After</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">📋</div>
+            <div class="kp-text">
+              <h4>Audit Logging</h4>
+              <p>Append-only лог всех операций: кто, что, когда, откуда</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🌐</div>
+            <div class="kp-text">
+              <h4>CORS & Input Hardening</h4>
+              <p>Динамический allowlist. Strict DTO валидация. Payload лимиты</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔒</div>
+            <div class="kp-text">
+              <h4>Fail-fast Environment</h4>
+              <p>Joi-валидация env на старте. Нет секретов = сервис не стартует</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">📱</span> Telegram</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag long">Long-form</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tg-p2')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tg-p2">🔐 A2A Payment Rail — Security Layer Activated
+
+The payment infrastructure for AI agents just got a full security suite. Every endpoint is now protected, every action is audited, every request is rate-limited.
+
+🛡 What we shipped:
+
+🔑 JWT Authentication
+• Bearer token auth for external API consumers
+• Role-based access control: agent-owner, validator, admin
+• Configurable token expiration
+• Secure login/register flow
+
+🔗 Service-to-Service Auth
+• API key validation via X-Service-Key header
+• Dedicated keys per service pair
+• Rotation via environment variables
+• Zero-trust inter-service communication
+
+⚡ Rate Limiting
+• @nestjs/throttler on all public endpoints
+• 100 requests/minute per IP (configurable)
+• Per-route overrides for high-traffic endpoints
+• 429 responses with Retry-After headers
+
+🌐 CORS & Input Hardening
+• Dynamic origin allowlist
+• Strict DTO validation — unknown fields rejected
+• Payload size limits (1MB)
+• SQL injection prevention via parameterized queries
+
+📋 Audit Logging
+• Append-only audit_log table
+• Every write operation captured: actor, action, resource, IP, timestamp
+• Full accountability for all escrow, settlement, and payment operations
+• Queryable via admin API
+
+🔒 Environment Security
+• Fail-fast validation at startup (Joi schema)
+• Missing secrets = service won't start
+• No sensitive data in logs
+
+💡 Why this matters:
+
+AI agents handling real money need real security. When an agent opens a $10,000 escrow or triggers a batch settlement, we need to know: WHO did it, WHEN, and whether they had PERMISSION.
+
+That's what Phase 2 delivers. Every transaction is authenticated, rate-limited, and permanently audited.
+
+#PROM #A2A #Security #Web3 #ZeroTrust #AI #DeFi</div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">🐦</span> Twitter/X</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag thread">Thread 5 tweets</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tw-p2')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tw-p2">🧵 1/5
+🔐 Security layer activated on A2A Payment Rail!
+
+AI agents handling real money need real security. Here's what we shipped 👇
+
+2/5
+🔑 Authentication:
+• JWT bearer tokens for external consumers
+• API key auth for service-to-service calls
+• Role-based access: agent-owner / validator / admin
+• Zero-trust architecture
+
+3/5
+⚡ Protection:
+• Rate limiting — 100 req/min per IP
+• Strict input validation — unknown fields rejected
+• CORS with dynamic origin allowlist
+• Payload size limits
+
+4/5
+📋 Accountability:
+• Append-only audit log for ALL write operations
+• Who, what, when, from where — permanently recorded
+• Fail-fast env validation — no secrets = no startup
+• Sensitive data redaction
+
+5/5
+When an AI agent opens a $10k escrow or triggers batch settlement, we need to know WHO did it, WHEN, and whether they had PERMISSION.
+
+Phase 2 delivers exactly that. Every tx is authenticated, rate-limited, and audited.
+
+#PROM #A2A #Security #Web3 #AI</div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== PHASE 3 ==================== -->
+    <section class="phase-section" id="phase3">
+      <div class="phase-header">
+        <div class="phase-icon p3">🌐</div>
+        <div class="phase-title">Phase 3 — PROM Testnet</div>
+      </div>
+      <div class="phase-subtitle">Деплой на настоящий блокчейн. Контракты верифицированы на PROM L2 testnet.</div>
+
+      <div class="key-points">
+        <h3>📌 Ключевые тезисы</h3>
+        <div class="kp-grid">
+          <div class="kp-item">
+            <div class="kp-emoji">📜</div>
+            <div class="kp-text">
+              <h4>Контракты на testnet</h4>
+              <p>EscrowHub + VerdictIntegration задеплоены и верифицированы на PROM L2</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔗</div>
+            <div class="kp-text">
+              <h4>Polygon CDK L2</h4>
+              <p>Настроены RPC, chain ID, gas-стратегии для PROM testnet</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔐</div>
+            <div class="kp-text">
+              <h4>Key Management</h4>
+              <p>Hardware-wallet signing. Раздельные ключи для деплоя и рантайма</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🧪</div>
+            <div class="kp-text">
+              <h4>Testnet E2E</h4>
+              <p>Полный цикл транзакции на реальном блокчейне. Gas benchmarks</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔍</div>
+            <div class="kp-text">
+              <h4>Верификация на explorer</h4>
+              <p>Исходный код публично читаем. ABI опубликованы</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">💧</div>
+            <div class="kp-text">
+              <h4>Faucet интеграция</h4>
+              <p>Автоматический запрос тестовых токенов для E2E</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">📱</span> Telegram</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag long">Long-form</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tg-p3')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tg-p3">🌐 A2A Payment Rail — Live on PROM Testnet!
+
+We're moving from local development to the real thing. All smart contracts are now deployed and verified on PROM's Polygon CDK Layer 2 testnet.
+
+⛓ What's live on-chain:
+
+📜 Deployed Contracts
+• EscrowHub — trustless fund locking and release
+• VerdictIntegration — dispute-aware payment freezing
+• Both verified on PROM block explorer
+• Source code publicly readable
+
+🔗 Chain Configuration
+• PROM L2 testnet RPC endpoints configured
+• Network-specific gas strategies
+• Block confirmation handling for finality
+• Automatic faucet integration for test tokens
+
+🔐 Key Management
+• Secure deployer key setup (not hardcoded!)
+• Separate keys for deployment vs. runtime
+• Hardware-wallet-compatible signing
+• Key rotation strategy documented
+
+🧪 Testnet E2E Verification
+• Full transaction lifecycle tested against real blockchain
+• Escrow open → verify → settle → close
+• Real gas costs measured and documented
+• Longer timeouts for real block confirmations
+
+💡 Why this matters:
+
+Local dev chains (Anvil) are fast but fake. Testnet is where you find the real issues: gas estimation, block timing, RPC reliability, transaction ordering.
+
+Every AI agent on PROM will interact with these exact contracts. We're validating them now so they're battle-tested before mainnet.
+
+From localhost to the real chain. Next stop: full observability 📈
+
+#PROM #A2A #Testnet #SmartContracts #Web3 #L2 #AI</div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">🐦</span> Twitter/X</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag thread">Thread 4 tweets</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tw-p3')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tw-p3">🧵 1/4
+🌐 A2A Payment Rail is LIVE on PROM Testnet!
+
+Smart contracts deployed, verified, and tested on PROM's Polygon CDK L2. Here's the breakdown 👇
+
+2/4
+📜 On-chain now:
+• EscrowHub — trustless AI-to-AI fund locking
+• VerdictIntegration — dispute-triggered freezing
+• Both verified on block explorer
+• Source code publicly readable
+
+3/4
+🧪 Full E2E tested against real blockchain:
+• Escrow open → verify → settle → close
+• Real gas costs measured
+• Block confirmation handling
+• Faucet integration for test tokens
+
+4/4
+Local dev is fast but fake. Testnet is where you find real issues: gas estimation, block timing, tx ordering.
+
+These contracts will handle real AI agent payments. We're battle-testing them now.
+
+Next: Monitoring & Observability 📈
+
+#PROM #A2A #Testnet #Web3 #SmartContracts</div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== PHASE 4 ==================== -->
+    <section class="phase-section" id="phase4">
+      <div class="phase-header">
+        <div class="phase-icon p4">📈</div>
+        <div class="phase-title">Phase 4 — Monitoring</div>
+      </div>
+      <div class="phase-subtitle">Полная наблюдаемость. Pino, Prometheus, Grafana, OpenTelemetry, алертинг.</div>
+
+      <div class="key-points">
+        <h3>📌 Ключевые тезисы</h3>
+        <div class="kp-grid">
+          <div class="kp-item">
+            <div class="kp-emoji">🪵</div>
+            <div class="kp-text">
+              <h4>Structured Logging</h4>
+              <p>Pino JSON-логи. Request correlation через X-Request-Id. Автоматическая редакция секретов</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">📉</div>
+            <div class="kp-text">
+              <h4>Prometheus Metrics</h4>
+              <p>HTTP-метрики + бизнес-метрики: escrow_opened, settled, streamed</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">📊</div>
+            <div class="kp-text">
+              <h4>Grafana Dashboards</h4>
+              <p>Здоровье сервисов, латенси (p50/p95/p99), escrow funnel, blockchain tx</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔔</div>
+            <div class="kp-text">
+              <h4>Alerting</h4>
+              <p>Service down, error rate > 5%, escrow stuck, RPC unreachable</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🔍</div>
+            <div class="kp-text">
+              <h4>Distributed Tracing</h4>
+              <p>OpenTelemetry + Jaeger. Трейс одного запроса через все микросервисы</p>
+            </div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-emoji">🐳</div>
+            <div class="kp-text">
+              <h4>One-command setup</h4>
+              <p>docker compose --profile monitoring up. Zero конфигурации</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">📱</span> Telegram</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag long">Long-form</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tg-p4')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tg-p4">📈 A2A Payment Rail — Full Observability Stack
+
+You can't manage what you can't measure. The payment layer now has production-grade monitoring, alerting, and distributed tracing.
+
+📊 What we shipped:
+
+🪵 Structured Logging (Pino)
+• JSON-formatted logs for machine parsing
+• Request correlation via X-Request-Id across all services
+• Sensitive data auto-redacted (keys, tokens)
+• Configurable log levels per environment
+
+📉 Prometheus Metrics
+• HTTP request rate, duration (p50/p95/p99), error rate
+• Custom business metrics:
+  — escrow_opened_total
+  — escrow_settled_total
+  — payment_streamed_total
+• /metrics endpoint on every service
+
+📊 Grafana Dashboards
+• Real-time service health overview
+• Request latency percentiles
+• Blockchain transaction status
+• Escrow lifecycle funnel visualization
+• Pre-configured, zero-setup
+
+🔔 Alerting
+• Service down > 1 min → alert
+• Error rate > 5% → alert
+• Escrow stuck > 1 hour → alert
+• Blockchain RPC unreachable → alert
+
+🔍 Distributed Tracing (OpenTelemetry)
+• Trace every request across all three services
+• Jaeger UI for visual trace exploration
+• W3C Trace Context propagation
+• Identify bottlenecks instantly
+
+One command to launch the full monitoring stack:
+docker compose --profile monitoring up
+
+#PROM #A2A #Observability #DevOps #Grafana #Prometheus #Web3</div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-header">
+          <div class="post-platform"><span class="icon">🐦</span> Twitter/X</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="post-tag thread">Thread 4 tweets</span>
+            <button class="copy-btn" onclick="copyPost(this, 'tw-p4')">📋 Копировать</button>
+          </div>
+        </div>
+        <div class="post-body" id="tw-p4">🧵 1/4
+📈 Full observability stack shipped for A2A Payment Rail!
+
+You can't manage what you can't measure. Here's what's live 👇
+
+2/4
+📊 Monitoring:
+• Pino structured logging with request correlation
+• Prometheus metrics — HTTP stats + custom business metrics
+• Grafana dashboards — real-time health, latency, escrow funnel
+• One command: docker compose --profile monitoring up
+
+3/4
+🔔 Alerting:
+• Service down > 1 min
+• Error rate > 5%
+• Escrow stuck > 1 hour
+• RPC unreachable
+
+All auto-configured, zero manual setup.
+
+4/4
+🔍 Distributed tracing via OpenTelemetry + Jaeger
+
+Trace a single AI payment request across all three microservices. See exactly where time is spent.
+
+Production-ready observability ✅
+
+#PROM #A2A #Observability #Web3 #DevOps</div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== HASHTAGS ==================== -->
+    <section id="hashtags">
+      <div class="hashtags-section">
+        <h3>🏷 Хэштеги и упоминания</h3>
+
+        <div class="hashtag-row">
+          <span class="hashtag-label">Core:</span>
+          <span class="hashtag-chip">#PROM</span>
+          <span class="hashtag-chip">#A2A</span>
+          <span class="hashtag-chip">#Web3</span>
+          <span class="hashtag-chip">#AI</span>
+          <span class="hashtag-chip">#Blockchain</span>
+          <span class="hashtag-chip">#DeFi</span>
+        </div>
+        <div class="hashtag-row">
+          <span class="hashtag-label">Phase 0:</span>
+          <span class="hashtag-chip">#NestJS</span>
+          <span class="hashtag-chip">#Solidity</span>
+          <span class="hashtag-chip">#Foundry</span>
+          <span class="hashtag-chip">#SmartContracts</span>
+          <span class="hashtag-chip">#PaymentRail</span>
+        </div>
+        <div class="hashtag-row">
+          <span class="hashtag-label">Phase 1:</span>
+          <span class="hashtag-chip">#DevOps</span>
+          <span class="hashtag-chip">#Reliability</span>
+          <span class="hashtag-chip">#Docker</span>
+          <span class="hashtag-chip">#Testing</span>
+          <span class="hashtag-chip">#BuildInPublic</span>
+        </div>
+        <div class="hashtag-row">
+          <span class="hashtag-label">Phase 2:</span>
+          <span class="hashtag-chip">#Security</span>
+          <span class="hashtag-chip">#ZeroTrust</span>
+          <span class="hashtag-chip">#JWT</span>
+          <span class="hashtag-chip">#RateLimiting</span>
+          <span class="hashtag-chip">#AuditLog</span>
+        </div>
+        <div class="hashtag-row">
+          <span class="hashtag-label">Phase 3:</span>
+          <span class="hashtag-chip">#Testnet</span>
+          <span class="hashtag-chip">#L2</span>
+          <span class="hashtag-chip">#PolygonCDK</span>
+          <span class="hashtag-chip">#SmartContracts</span>
+        </div>
+        <div class="hashtag-row">
+          <span class="hashtag-label">Phase 4:</span>
+          <span class="hashtag-chip">#Observability</span>
+          <span class="hashtag-chip">#Grafana</span>
+          <span class="hashtag-chip">#Prometheus</span>
+          <span class="hashtag-chip">#OpenTelemetry</span>
+        </div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <div class="hashtag-row">
+            <span class="hashtag-label">Twitter:</span>
+            <span class="hashtag-chip" style="background:rgba(57,210,192,0.08);color:var(--cyan);border-color:rgba(57,210,192,0.15)">@paborstudio</span>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <p style="font-size:13px;color:var(--text2)"><strong style="color:var(--white)">Тон:</strong> Технический, но доступный. Нарратив "building in public". Показываем прогресс, а не обещания. Каждый пост заканчивается тизером следующей фазы.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="footer">
+    PROM A2A — Marketing Kit — March 2026
+  </div>
+
+  <script>
+    function copyPost(btn, id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add('copied');
+        btn.innerHTML = '✅ Скопировано';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = '📋 Копировать';
+        }, 2000);
+      });
+    }
+
+    document.querySelectorAll('.nav-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

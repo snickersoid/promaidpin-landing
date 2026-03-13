@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROM AI DePin — Technical Report</title>
+  <style>
+    :root {
+      --bg: #06090f;
+      --surface: #0d1117;
+      --surface2: #161b22;
+      --border: #21262d;
+      --border-hl: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim: #6e7681;
+      --accent: #58a6ff;
+      --accent2: #bc8cff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --cyan: #39d2c0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(ellipse, rgba(88,166,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.2);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Summary Card */
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .summary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--cyan));
+      border-radius: 16px 16px 0 0;
+    }
+
+    .summary h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .summary p {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .summary p strong {
+      color: var(--text);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .summary-stat {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .summary-stat .number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .summary-stat .label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-header .icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .section-header .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    /* Project Cards */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hl);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .project-card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .tag-a { background: rgba(88,166,255,0.12); color: var(--accent); }
+    .tag-b { background: rgba(188,140,255,0.12); color: var(--accent2); }
+    .tag-c { background: rgba(57,210,192,0.12); color: var(--cyan); }
+    .tag-infra { background: rgba(210,153,34,0.12); color: var(--orange); }
+
+    .project-card p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .module-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .module-chip {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .github-link:hover { opacity: 0.8; }
+
+    .github-link svg {
+      width: 18px; height: 18px;
+      fill: currentColor;
+    }
+
+    /* Architecture diagram */
+    .arch-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 24px;
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+
+    .arch-svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Contract table */
+    .contract-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .contract-table th, .contract-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .contract-table th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contract-table td code {
+      background: var(--surface2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: var(--cyan);
+    }
+
+    /* Lifecycle */
+    .lifecycle {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .lifecycle::before {
+      content: '';
+      position: absolute;
+      left: 11px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .lifecycle-step {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .lifecycle-step::before {
+      content: '';
+      position: absolute;
+      left: -25px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--bg);
+    }
+
+    .lifecycle-step.done::before {
+      background: var(--accent);
+    }
+
+    .lifecycle-step h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .lifecycle-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .lifecycle-step code {
+      background: var(--surface2);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: var(--cyan);
+    }
+
+    /* Tech stack */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .tech-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .tech-item h4 {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .tech-item p {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Ports table */
+    .port-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+
+    .port-table th, .port-table td {
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .port-table th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .port-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: 'SF Mono', monospace;
+    }
+
+    .port-blue { background: rgba(88,166,255,0.1); color: var(--accent); }
+    .port-purple { background: rgba(188,140,255,0.1); color: var(--accent2); }
+    .port-green { background: rgba(57,210,192,0.1); color: var(--cyan); }
+
+    /* Status badges */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-green .status-dot { background: var(--green); }
+    .status-orange .status-dot { background: var(--orange); }
+
+    /* Roadmap */
+    .roadmap-phase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .roadmap-phase .phase-marker {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .phase-done { background: rgba(63,185,80,0.15); color: var(--green); }
+    .phase-active { background: rgba(88,166,255,0.15); color: var(--accent); }
+    .phase-planned { background: rgba(110,118,129,0.15); color: var(--text-dim); }
+
+    .roadmap-phase h4 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .roadmap-phase .phase-desc { font-size: 0.85rem; color: var(--text-muted); }
+    .roadmap-phase .phase-items { font-size: 0.8rem; color: var(--text-dim); margin-top: 8px; }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 3px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+
+    .phase-detail-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0 0;
+    }
+
+    .phase-detail-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .phase-detail-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .phase-detail-list li.done::before { background: var(--green); }
+    .phase-detail-list li.todo::before { background: var(--border-hl); }
+
+    .phase-deliverables {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 12px;
+    }
+
+    .phase-deliverables h5 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .deliverable-chip {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      margin: 2px 4px 2px 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .summary { padding: 24px; }
+      .project-card { padding: 24px; }
+      .arch-diagram { padding: 20px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">Technical Report</div>
+    <h1>PROM AI DePin</h1>
+    <p>Hybrid Web3 infrastructure for autonomous AI-agent economics. Micropayments, identity, trust, and settlement anchored in the PROM blockchain.</p>
+  </div>
+
+  <div class="container">
+
+    <!-- Executive Summary -->
+    <div class="summary">
+      <h2>Executive Summary</h2>
+      <p>
+        <strong>PROM AI DePin</strong> is a modular infrastructure platform designed for machine-to-machine economic interactions.
+        It enables autonomous AI agents to register on-chain identities, transact via micropayments, verify task execution through
+        a decentralized validator network, and settle payments — all anchored in the <strong>PROM zk-based Layer 2</strong> blockchain.
+      </p>
+      <p>
+        The system consists of <strong>three independent microservices</strong> (Agent Layer, Verification Network, Payment Rail)
+        connected via an HTTP-based A2A protocol with on-chain settlement through Solidity smart contracts.
+        An orchestration repository assembles all services for unified local development and testing via Docker Compose.
+      </p>
+
+      <div class="summary-grid">
+        <div class="summary-stat">
+          <div class="number">4</div>
+          <div class="label">Repositories</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">9</div>
+          <div class="label">Smart Contracts</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">28</div>
+          <div class="label">Forge Tests Passing</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">18+</div>
+          <div class="label">API Endpoints</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">P2</div>
+          <div class="label">Current Phase</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">2/8</div>
+          <div class="label">Phases Complete</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">3</div>
+          <div class="label">E2E Test Suites</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">9</div>
+          <div class="label">E2E Steps Passing</div>
+        </div>
+        <div class="summary-stat">
+          <div class="number">8</div>
+          <div class="label">Phases Planned</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(88,166,255,0.1);">&#9881;</div>
+        <div>
+          <h2>System Architecture</h2>
+          <div class="subtitle">Three microservices + on-chain smart contracts + shared infrastructure</div>
+        </div>
+      </div>
+
+      <div class="arch-diagram">
+        <svg class="arch-svg" viewBox="0 0 840 460" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <!-- Agent Layer box -->
+          <rect x="40" y="40" width="220" height="120" rx="14" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+          <text x="150" y="75" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700" font-family="system-ui">Agent Layer</text>
+          <text x="150" y="95" text-anchor="middle" fill="#8b949e" font-size="10" font-family="system-ui">Project A · :3001</text>
+          <text x="150" y="115" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">Identity · Protocol</text>
+          <text x="150" y="130" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">Metering · Policy</text>
+
+          <!-- Verification Network box -->
+          <rect x="310" y="40" width="220" height="120" rx="14" fill="#0d1117" stroke="#bc8cff" stroke-width="1.5"/>
+          <text x="420" y="75" text-anchor="middle" fill="#bc8cff" font-size="13" font-weight="700" font-family="system-ui">Verification Network</text>
+          <text x="420" y="95" text-anchor="middle" fill="#8b949e" font-size="10" font-family="system-ui">Project B · :3002</text>
+          <text x="420" y="115" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">Validators · Jobs</text>
+          <text x="420" y="130" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">Coordinator · Verdicts</text>
+
+          <!-- Payment Rail box -->
+          <rect x="580" y="40" width="220" height="120" rx="14" fill="#0d1117" stroke="#39d2c0" stroke-width="1.5"/>
+          <text x="690" y="75" text-anchor="middle" fill="#39d2c0" font-size="13" font-weight="700" font-family="system-ui">Payment Rail</text>
+          <text x="690" y="95" text-anchor="middle" fill="#8b949e" font-size="10" font-family="system-ui">Project C · :3003</text>
+          <text x="690" y="115" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">Escrow · Settlement</text>
+          <text x="690" y="130" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">Streaming · Receipts</text>
+
+          <!-- Arrows A->B, A->C, B->C -->
+          <line x1="260" y1="80" x2="310" y2="80" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <text x="285" y="72" text-anchor="middle" fill="#6e7681" font-size="8" font-family="system-ui">verify</text>
+
+          <line x1="260" y1="120" x2="580" y2="120" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <text x="420" y="138" text-anchor="middle" fill="#6e7681" font-size="8" font-family="system-ui">escrow / settle</text>
+
+          <line x1="530" y1="100" x2="580" y2="100" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <text x="555" y="92" text-anchor="middle" fill="#6e7681" font-size="8" font-family="system-ui">verdict</text>
+
+          <!-- PostgreSQL -->
+          <rect x="120" y="220" width="180" height="60" rx="10" fill="#0d1117" stroke="#d29922" stroke-width="1.5"/>
+          <text x="210" y="250" text-anchor="middle" fill="#d29922" font-size="12" font-weight="600" font-family="system-ui">PostgreSQL</text>
+          <text x="210" y="266" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">3 databases · :5432</text>
+
+          <!-- Anvil -->
+          <rect x="340" y="220" width="180" height="60" rx="10" fill="#0d1117" stroke="#f85149" stroke-width="1.5"/>
+          <text x="430" y="250" text-anchor="middle" fill="#f85149" font-size="12" font-weight="600" font-family="system-ui">Anvil (Local EVM)</text>
+          <text x="430" y="266" text-anchor="middle" fill="#6e7681" font-size="9" font-family="monospace">Foundry · :8545</text>
+
+          <!-- PROM Blockchain -->
+          <rect x="140" y="340" width="560" height="80" rx="14" fill="#0d1117" stroke="#58a6ff" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="420" y="370" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700" font-family="system-ui">PROM Blockchain (Settlement &amp; Security Layer)</text>
+          <text x="420" y="395" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">AgentRegistry · EscrowHub · VerdictRegistry · ValidatorRegistry · SlashingRewards</text>
+
+          <!-- Connections to DB/Anvil -->
+          <line x1="150" y1="160" x2="180" y2="220" stroke="#21262d" stroke-width="1" stroke-dasharray="4 2"/>
+          <line x1="420" y1="160" x2="400" y2="220" stroke="#21262d" stroke-width="1" stroke-dasharray="4 2"/>
+          <line x1="690" y1="160" x2="460" y2="220" stroke="#21262d" stroke-width="1" stroke-dasharray="4 2"/>
+          <line x1="150" y1="160" x2="240" y2="220" stroke="#21262d" stroke-width="1" stroke-dasharray="4 2"/>
+
+          <!-- Connections to PROM -->
+          <line x1="430" y1="280" x2="420" y2="340" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <text x="445" y="315" fill="#58a6ff" font-size="8" font-family="system-ui">on-chain</text>
+
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6" fill="#30363d"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Repositories -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(57,210,192,0.1);">&#128230;</div>
+        <div>
+          <h2>Repositories</h2>
+          <div class="subtitle">Four repositories on GitHub — three services + one orchestration</div>
+        </div>
+      </div>
+
+      <!-- Project A -->
+      <div class="project-card">
+        <h3>Agent Infrastructure Layer</h3>
+        <span class="tag tag-a">Project A</span>
+        <p>SDK and runtime for AI agents with on-chain identity in PROM. Provides agent registration, service catalog,
+          tariff management, usage metering with signed receipts, and the A2A request/response protocol.</p>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">NestJS MODULES</div>
+        <div class="module-list">
+          <span class="module-chip">identity</span>
+          <span class="module-chip">catalog</span>
+          <span class="module-chip">pricing</span>
+          <span class="module-chip">metering</span>
+          <span class="module-chip">protocol</span>
+          <span class="module-chip">policy</span>
+          <span class="module-chip">health</span>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">SMART CONTRACTS</div>
+        <div class="module-list">
+          <span class="module-chip">AgentRegistry.sol</span>
+          <span class="module-chip">ServiceCatalog.sol</span>
+          <span class="module-chip">TariffRegistry.sol</span>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">CROSS-CUTTING (Phase 1)</div>
+        <div class="module-list">
+          <span class="module-chip">LoggingInterceptor</span>
+          <span class="module-chip">AllExceptionsFilter</span>
+          <span class="module-chip">GracefulShutdown</span>
+          <span class="module-chip">ValidationPipe</span>
+          <span class="module-chip">E2E tests</span>
+        </div>
+
+        <a href="https://github.com/prom-io-develop/a2a-agent-layer" class="github-link" target="_blank">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          prom-io-develop/a2a-agent-layer
+        </a>
+      </div>
+
+      <!-- Project B -->
+      <div class="project-card">
+        <h3>AI Trust & Verification Network</h3>
+        <span class="tag tag-b">Project B</span>
+        <p>Decentralized verification layer for AI task results. Validators stake PROM, verify agent outputs,
+          form consensus, and publish verdicts on-chain. Includes dispute resolution and reputation scoring.</p>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">NestJS MODULES</div>
+        <div class="module-list">
+          <span class="module-chip">validators</span>
+          <span class="module-chip">jobs</span>
+          <span class="module-chip">coordinator</span>
+          <span class="module-chip">verdicts</span>
+          <span class="module-chip">disputes</span>
+          <span class="module-chip">reputation</span>
+          <span class="module-chip">policies</span>
+          <span class="module-chip">health</span>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">SMART CONTRACTS</div>
+        <div class="module-list">
+          <span class="module-chip">ValidatorRegistry.sol</span>
+          <span class="module-chip">PolicyRegistry.sol</span>
+          <span class="module-chip">VerdictRegistry.sol</span>
+          <span class="module-chip">SlashingRewards.sol</span>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">CROSS-CUTTING (Phase 1)</div>
+        <div class="module-list">
+          <span class="module-chip">LoggingInterceptor</span>
+          <span class="module-chip">AllExceptionsFilter</span>
+          <span class="module-chip">GracefulShutdown</span>
+          <span class="module-chip">ValidationPipe</span>
+          <span class="module-chip">E2E tests</span>
+        </div>
+
+        <a href="https://github.com/prom-io-develop/a2a-verification-network" class="github-link" target="_blank">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          prom-io-develop/a2a-verification-network
+        </a>
+      </div>
+
+      <!-- Project C -->
+      <div class="project-card">
+        <h3>Micropayment & Settlement Rail</h3>
+        <span class="tag tag-c">Project C</span>
+        <p>Financial infrastructure for AI-agent micropayments. Escrow-based sessions, streaming payments,
+          batched settlement, and verdict-aware fund release — all anchored in PROM smart contracts.</p>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">NestJS MODULES</div>
+        <div class="module-list">
+          <span class="module-chip">escrow</span>
+          <span class="module-chip">settlement</span>
+          <span class="module-chip">streaming</span>
+          <span class="module-chip">verdicts</span>
+          <span class="module-chip">receipts</span>
+          <span class="module-chip">health</span>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">SMART CONTRACTS</div>
+        <div class="module-list">
+          <span class="module-chip">EscrowHub.sol</span>
+          <span class="module-chip">VerdictIntegration.sol</span>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">CROSS-CUTTING (Phase 1)</div>
+        <div class="module-list">
+          <span class="module-chip">LoggingInterceptor</span>
+          <span class="module-chip">AllExceptionsFilter</span>
+          <span class="module-chip">GracefulShutdown</span>
+          <span class="module-chip">ValidationPipe</span>
+          <span class="module-chip">E2E tests</span>
+        </div>
+
+        <a href="https://github.com/prom-io-develop/a2a-payment-rail" class="github-link" target="_blank">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          prom-io-develop/a2a-payment-rail
+        </a>
+      </div>
+
+      <!-- Infra Compose -->
+      <div class="project-card">
+        <h3>Infrastructure Compose</h3>
+        <span class="tag tag-infra">Orchestration</span>
+        <p>Internal orchestration repository that assembles all three services via git submodules.
+          Provides Docker Compose configuration, database initialization, contract deployment scripts, and E2E testing.</p>
+
+        <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:10px; font-weight:600;">INCLUDES</div>
+        <div class="module-list">
+          <span class="module-chip">docker-compose.yml</span>
+          <span class="module-chip">init-databases.sql</span>
+          <span class="module-chip">deploy-contracts.sh</span>
+          <span class="module-chip">e2e-test.sh</span>
+          <span class="module-chip">git submodules</span>
+          <span class="module-chip">ROADMAP.md</span>
+          <span class="module-chip">PHASES.md</span>
+        </div>
+
+        <a href="https://github.com/prom-io-develop/a2a-infra-compose" class="github-link" target="_blank">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          prom-io-develop/a2a-infra-compose
+        </a>
+      </div>
+    </div>
+
+    <!-- Transaction Lifecycle -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(63,185,80,0.1);">&#9889;</div>
+        <div>
+          <h2>Transaction Lifecycle</h2>
+          <div class="subtitle">Full AI-to-AI transaction flow across all three services</div>
+        </div>
+      </div>
+
+      <div class="lifecycle">
+        <div class="lifecycle-step done">
+          <h4>1. Agent Registration</h4>
+          <p>AI agents register via <code>POST /agents</code> on the Agent Layer. Each agent receives an on-chain identity through
+            <code>AgentRegistry.registerAgent()</code> on PROM, storing DID, public key, and endpoint.</p>
+        </div>
+        <div class="lifecycle-step done">
+          <h4>2. Escrow Opening</h4>
+          <p>The buyer agent opens an escrow session via <code>POST /escrow</code> on the Payment Rail. Funds are locked
+            on-chain through <code>EscrowHub.openEscrow()</code> with budget limit, TTL, and verification requirements.</p>
+        </div>
+        <div class="lifecycle-step done">
+          <h4>3. A2A Request & Response</h4>
+          <p>Agent A sends a task to Agent B via <code>POST /a2a/request</code>. The payload is hashed (keccak256),
+            usage is metered (tokens, bytes, CPU time), and a signed receipt is generated with the provider's wallet signature.</p>
+        </div>
+        <div class="lifecycle-step done">
+          <h4>4. Verification</h4>
+          <p>The verification job is submitted via <code>POST /jobs</code>. The Coordinator assigns validators (round-robin),
+            they verify the result, and a verdict (ACCEPT/PARTIAL/REJECT) is posted on-chain via <code>VerdictRegistry.postVerdict()</code>.</p>
+        </div>
+        <div class="lifecycle-step done">
+          <h4>5. Batch Settlement</h4>
+          <p>Accumulated receipts are settled via <code>POST /settlements/batch</code>. The Payment Rail calls
+            <code>EscrowHub.settleBatch()</code> on-chain, transferring funds to the provider minus the protocol fee (0.5%).</p>
+        </div>
+        <div class="lifecycle-step done">
+          <h4>6. Escrow Closure</h4>
+          <p>The buyer closes the escrow via <code>POST /escrow/:id/close</code>. Remaining deposit is refunded on-chain
+            through <code>EscrowHub.closeEscrow()</code>. Session is marked as completed.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smart Contracts -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(248,81,73,0.1);">&#128279;</div>
+        <div>
+          <h2>Smart Contracts</h2>
+          <div class="subtitle">Solidity ^0.8.24 &middot; Foundry &middot; 28 tests passing</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="contract-table">
+          <thead>
+            <tr>
+              <th>Contract</th>
+              <th>Service</th>
+              <th>Key Functions</th>
+              <th>Tests</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>AgentRegistry</code></td>
+              <td>Agent Layer</td>
+              <td>registerAgent, updateAgent, deactivateAgent, getAgent</td>
+              <td><span class="status status-green"><span class="status-dot"></span>4 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>ServiceCatalog</code></td>
+              <td>Agent Layer</td>
+              <td>registerService, deactivateService</td>
+              <td><span class="status status-green"><span class="status-dot"></span>2 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>TariffRegistry</code></td>
+              <td>Agent Layer</td>
+              <td>publishTariff</td>
+              <td><span class="status status-green"><span class="status-dot"></span>1 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>ValidatorRegistry</code></td>
+              <td>Verification</td>
+              <td>register (payable), exit, slash</td>
+              <td><span class="status status-green"><span class="status-dot"></span>4 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>PolicyRegistry</code></td>
+              <td>Verification</td>
+              <td>publishPolicy</td>
+              <td><span class="status status-green"><span class="status-dot"></span>2 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>VerdictRegistry</code></td>
+              <td>Verification</td>
+              <td>postVerdict, getVerdict</td>
+              <td><span class="status status-green"><span class="status-dot"></span>3 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>SlashingRewards</code></td>
+              <td>Verification</td>
+              <td>slash, distributeRewards</td>
+              <td><span class="status status-green"><span class="status-dot"></span>2 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>EscrowHub</code></td>
+              <td>Payment Rail</td>
+              <td>openEscrow, settleBatch, claimStream, closeEscrow, freezeOnDispute</td>
+              <td><span class="status status-green"><span class="status-dot"></span>6 pass</span></td>
+            </tr>
+            <tr>
+              <td><code>VerdictIntegration</code></td>
+              <td>Payment Rail</td>
+              <td>checkVerdict, freezeOnDispute</td>
+              <td><span class="status status-green"><span class="status-dot"></span>4 pass</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(210,153,34,0.1);">&#128736;</div>
+        <div>
+          <h2>Technology Stack</h2>
+          <div class="subtitle">Production-grade tooling across backend, blockchain, and infrastructure</div>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-item">
+          <h4>Backend Framework</h4>
+          <p>NestJS (TypeScript)</p>
+        </div>
+        <div class="tech-item">
+          <h4>Smart Contracts</h4>
+          <p>Solidity 0.8.24 + Foundry</p>
+        </div>
+        <div class="tech-item">
+          <h4>Database</h4>
+          <p>PostgreSQL 16 + TypeORM</p>
+        </div>
+        <div class="tech-item">
+          <h4>Blockchain Client</h4>
+          <p>ethers.js v6</p>
+        </div>
+        <div class="tech-item">
+          <h4>API Documentation</h4>
+          <p>Swagger / OpenAPI</p>
+        </div>
+        <div class="tech-item">
+          <h4>Containers</h4>
+          <p>Docker + Docker Compose</p>
+        </div>
+        <div class="tech-item">
+          <h4>Local EVM</h4>
+          <p>Foundry Anvil</p>
+        </div>
+        <div class="tech-item">
+          <h4>Testing</h4>
+          <p>Forge (28 tests) + Jest</p>
+        </div>
+        <div class="tech-item">
+          <h4>Target Chain</h4>
+          <p>PROM (Polygon CDK L2)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service Ports -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(188,140,255,0.1);">&#128421;</div>
+        <div>
+          <h2>Service Map</h2>
+          <div class="subtitle">Docker Compose network topology</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="port-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Port</th>
+              <th>Database</th>
+              <th>Swagger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Agent Layer (Project A)</td>
+              <td><span class="port-badge port-blue">:3001</span></td>
+              <td>agent_db</td>
+              <td><code>/api</code></td>
+            </tr>
+            <tr>
+              <td>Verification Network (Project B)</td>
+              <td><span class="port-badge port-purple">:3002</span></td>
+              <td>verification_db</td>
+              <td><code>/api/docs</code></td>
+            </tr>
+            <tr>
+              <td>Payment Rail (Project C)</td>
+              <td><span class="port-badge port-green">:3003</span></td>
+              <td>payment_db</td>
+              <td><code>/api</code></td>
+            </tr>
+            <tr>
+              <td>PostgreSQL</td>
+              <td><span class="port-badge" style="background:rgba(210,153,34,0.1);color:var(--orange);">:5432</span></td>
+              <td colspan="2">3 databases auto-created via init script</td>
+            </tr>
+            <tr>
+              <td>Anvil (Local EVM)</td>
+              <td><span class="port-badge" style="background:rgba(248,81,73,0.1);color:var(--red);">:8545</span></td>
+              <td colspan="2">Block time: 2s, pre-funded accounts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Phase 1 Features -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(63,185,80,0.1);">&#9989;</div>
+        <div>
+          <h2>Phase 1 — Cross-Cutting Features</h2>
+          <div class="subtitle">Production-quality concerns applied uniformly across all three services</div>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-item" style="border-left: 3px solid var(--green);">
+          <h4>Graceful Shutdown</h4>
+          <p><code>enableShutdownHooks()</code> — clean database teardown and in-flight request completion on SIGTERM</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--accent);">
+          <h4>HTTP Logging Interceptor</h4>
+          <p><code>LoggingInterceptor</code> — logs method, URL, status code, duration, IP, and user-agent for every request</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--red);">
+          <h4>Unified Error Handling</h4>
+          <p><code>AllExceptionsFilter</code> — consistent <code>{ statusCode, error, message, path, timestamp }</code> across all endpoints</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--orange);">
+          <h4>Contract Auto-Injection</h4>
+          <p><code>deploy-contracts.sh</code> parses Foundry output, writes 9 addresses to <code>.env</code>, Docker Compose passes to services</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--accent2);">
+          <h4>Docker E2E Testing</h4>
+          <p><code>Dockerfile.e2e</code> + <code>docker compose --profile test</code> — 9-step happy-path test runs inside Docker network</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--cyan);">
+          <h4>Integration Tests</h4>
+          <p>Jest + Supertest — health checks, CRUD, validation errors, 404 handling across all services</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROM Role -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(88,166,255,0.1);">&#127970;</div>
+        <div>
+          <h2>Role of PROM</h2>
+          <div class="subtitle">PROM is the root of economic security for the entire system</div>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-item" style="border-left: 3px solid var(--accent);">
+          <h4>Settlement Layer</h4>
+          <p>Final settlement of all payments between agents. Escrow deposits, batch settlements, and refunds are recorded on-chain.</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--accent2);">
+          <h4>Security Layer</h4>
+          <p>Validators stake PROM tokens. Malicious behavior triggers slashing. Economic incentives enforce honest verification.</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--cyan);">
+          <h4>Identity Anchor</h4>
+          <p>Agent DIDs, validator registrations, and verification policies are anchored on-chain for tamper-proof identity.</p>
+        </div>
+        <div class="tech-item" style="border-left: 3px solid var(--orange);">
+          <h4>Dispute Resolution</h4>
+          <p>Verdicts are published on-chain. Disputes trigger escalation, expanded validator sets, and binding on-chain resolution.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Development Roadmap -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon" style="background: rgba(63,185,80,0.1);">&#128202;</div>
+        <div>
+          <h2>Development Roadmap</h2>
+          <div class="subtitle">From foundation to mainnet — phased delivery plan</div>
+        </div>
+      </div>
+
+      <!-- Phase 0 -->
+      <div class="roadmap-phase">
+        <div class="phase-marker phase-done">P0</div>
+        <div style="flex:1">
+          <h4>Foundation <span class="status status-green" style="margin-left:8px"><span class="status-dot"></span> Complete</span></h4>
+          <div class="phase-desc">Core scaffolding: 3 NestJS services, 9 Solidity contracts (28 tests), PostgreSQL + TypeORM, Docker Compose, E2E test script, Swagger docs.</div>
+          <ul class="phase-detail-list">
+            <li class="done">NestJS project structure for all three services</li>
+            <li class="done">9 Solidity smart contracts with 28 Foundry tests</li>
+            <li class="done">PostgreSQL + TypeORM data layer with auto-sync</li>
+            <li class="done">Blockchain integration (ethers.js v6)</li>
+            <li class="done">Docker Compose orchestration (postgres, anvil, 3 services)</li>
+            <li class="done">Git submodule-based monorepo structure</li>
+            <li class="done">E2E happy-path test script</li>
+            <li class="done">Swagger API documentation for each service</li>
+            <li class="done">Health check endpoints on all services</li>
+            <li class="done">Contract deployment script</li>
+          </ul>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green)"></div></div>
+        </div>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="roadmap-phase">
+        <div class="phase-marker phase-done">P1</div>
+        <div style="flex:1">
+          <h4>Hardening & Local E2E <span class="status status-green" style="margin-left:8px"><span class="status-dot"></span> Complete</span></h4>
+          <div class="phase-desc">Reliable full-stack via <code>docker compose up</code>. Production-quality cross-cutting concerns across all services.</div>
+          <ul class="phase-detail-list">
+            <li class="done">Service healthchecks in docker-compose (service_healthy chain)</li>
+            <li class="done">Graceful shutdown handling (enableShutdownHooks)</li>
+            <li class="done">HTTP request/response logging interceptor</li>
+            <li class="done">Unified error handling (AllExceptionsFilter)</li>
+            <li class="done">Contract address auto-injection (deploy script → .env)</li>
+            <li class="done">Docker E2E test profile (e2e-runner container)</li>
+            <li class="done">Integration tests (Supertest) for all services</li>
+          </ul>
+          <div class="phase-deliverables">
+            <h5>Key Deliverables</h5>
+            <span class="deliverable-chip">LoggingInterceptor</span>
+            <span class="deliverable-chip">AllExceptionsFilter</span>
+            <span class="deliverable-chip">enableShutdownHooks</span>
+            <span class="deliverable-chip">Dockerfile.e2e</span>
+            <span class="deliverable-chip">jest-e2e.json</span>
+            <span class="deliverable-chip">app.e2e-spec.ts</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green)"></div></div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="roadmap-phase" style="border-color: var(--accent);">
+        <div class="phase-marker phase-active">P2</div>
+        <div style="flex:1">
+          <h4>Security & Auth <span class="status" style="color:var(--accent);margin-left:8px"><span class="status-dot" style="background:var(--accent)"></span> Next Up</span></h4>
+          <div class="phase-desc">Secure inter-service communication and external API access. Protect against unauthorized access, abuse, and data leakage.</div>
+          <ul class="phase-detail-list">
+            <li class="todo">JWT / API-key authentication for external consumers</li>
+            <li class="todo">Service-to-service auth (API key in X-Service-Key header)</li>
+            <li class="todo">Rate limiting (@nestjs/throttler — 100 req/min)</li>
+            <li class="todo">Input validation hardening (strict DTOs, payload limits)</li>
+            <li class="todo">CORS configuration</li>
+            <li class="todo">Secrets management (startup validation, vault-ready)</li>
+            <li class="todo">Audit logging (append-only table per service)</li>
+          </ul>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--accent)"></div></div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="roadmap-phase">
+        <div class="phase-marker phase-planned">P3</div>
+        <div style="flex:1">
+          <h4>PROM Testnet Deployment</h4>
+          <div class="phase-desc">Move from local Anvil to PROM Polygon CDK L2 testnet. Verify full transaction lifecycle against real blockchain.</div>
+          <ul class="phase-detail-list">
+            <li class="todo">Deploy all 9 contracts to PROM testnet</li>
+            <li class="todo">Configure RPC endpoints and chain ID</li>
+            <li class="todo">Wallet/key management for deployer</li>
+            <li class="todo">Faucet integration for test tokens</li>
+            <li class="todo">E2E test against testnet</li>
+            <li class="todo">Contract verification on block explorer</li>
+          </ul>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--text-dim)"></div></div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="roadmap-phase">
+        <div class="phase-marker phase-planned">P4</div>
+        <div style="flex:1">
+          <h4>Monitoring & Observability</h4>
+          <div class="phase-desc">Production-grade visibility: structured JSON logging (pino), Prometheus metrics, Grafana dashboards, OpenTelemetry tracing.</div>
+          <ul class="phase-detail-list">
+            <li class="todo">Structured logging (pino with JSON output)</li>
+            <li class="todo">Prometheus metrics exporter (/metrics endpoint)</li>
+            <li class="todo">Grafana dashboards (health, latency, blockchain tx)</li>
+            <li class="todo">Docker Compose monitoring profile</li>
+            <li class="todo">Alerting rules (service down, high error rate)</li>
+            <li class="todo">Distributed tracing (OpenTelemetry → Jaeger)</li>
+          </ul>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--text-dim)"></div></div>
+        </div>
+      </div>
+
+      <!-- Phase 5 -->
+      <div class="roadmap-phase">
+        <div class="phase-marker phase-planned">P5</div>
+        <div style="flex:1">
+          <h4>CI/CD Pipeline</h4>
+          <div class="phase-desc">Automated testing, building, and deployment via GitHub Actions. Docker images pushed to GHCR.</div>
+          <ul class="phase-detail-list">
+            <li class="todo">GitHub Actions: lint + unit tests on PR</li>
+            <li class="todo">GitHub Actions: Forge contract tests on PR</li>
+            <li class="todo">Docker image build & push to ghcr.io</li>
+            <li class="todo">Automated E2E test in CI</li>
+            <li class="todo">Staging deployment automation</li>
+            <li class="todo">Semantic versioning + auto changelog</li>
+          </ul>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--text-dim)"></div></div>
+        </div>
+      </div>
+
+      <!-- Phase 6 -->
+      <div class="roadmap-phase">
+        <div class="phase-marker phase-planned">P6</div>
+        <div style="flex:1">
+          <h4>Advanced Features</h4>
+          <div class="phase-desc">Protocol extensions: streaming payment channels, multi-validator quorum, on-chain dispute arbitration, developer SDK.</div>
+          <ul class="phase-detail-list">
+            <li class="todo">Streaming payment channels (off-chain state updates)</li>
+            <li class="todo">Multi-validator quorum (N-of-M verification)</li>
+            <li class="todo">Dispute resolution with on-chain arbitration</li>
+            <li class="todo">Reputation scoring with historical decay</li>
+            <li class="todo">Agent capability discovery (search/filter)</li>
+            <li class="todo">Webhook/event notifications</li>
+            <li class="todo">TypeScript SDK (@prom-a2a/sdk)</li>
+          </ul>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--text-dim)"></div></div>
+        </div>
+      </div>
+
+      <!-- Phase 7 -->
+      <div class="roadmap-phase">
+        <div class="phase-marker phase-planned">P7</div>
+        <div style="flex:1">
+          <h4>Mainnet & Production</h4>
+          <div class="phase-desc">Launch on PROM mainnet with security audit, production infrastructure, and public developer portal.</div>
+          <ul class="phase-detail-list">
+            <li class="todo">Professional security audit of all 9 contracts</li>
+            <li class="todo">Production deployment (multi-node, load balancing)</li>
+            <li class="todo">Contract upgrade strategy (UUPS proxy)</li>
+            <li class="todo">Database migrations (TypeORM CLI)</li>
+            <li class="todo">Backup and disaster recovery</li>
+            <li class="todo">SLA monitoring and incident response</li>
+            <li class="todo">Public documentation and developer portal</li>
+          </ul>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--text-dim)"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    PROM AI DePin &mdash; Technical Report &mdash; March 2026
+  </div>
+
+</body>
+</html>
